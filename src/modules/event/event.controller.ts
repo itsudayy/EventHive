@@ -20,8 +20,22 @@ const getSingleEvent = async (req: Request, res: Response): Promise<void> => {
   sendResponse(res, 200, "Event retrieved successfully", event);
 };
 
+const updateEvent = async (req: Request, res: Response): Promise<void> => {
+  const id = parseId(req.params.id);
+  const event = await eventService.updateEvent(id, req.body, req.user!);
+  sendResponse(res, 200, "Event updated successfully", event);
+};
+
+const deleteEvent = async (req: Request, res: Response): Promise<void> => {
+  const id = parseId(req.params.id);
+  await eventService.deleteEvent(id, req.user!);
+  sendResponse(res, 200, "Event deleted successfully", null);
+};
+
 export const eventController = {
   createEvent,
   getAllEvents,
   getSingleEvent,
+  updateEvent,
+  deleteEvent,
 };

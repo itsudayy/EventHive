@@ -70,6 +70,8 @@ export interface CreateEventPayload {
   price?: number;
 }
 
+export type UpdateEventPayload = Partial<CreateEventPayload>;
+
 export interface EventOrganizer {
   id: number;
   name: string;
@@ -91,4 +93,25 @@ export interface Booking {
   status: BookingStatus;
   created_at: Date | string;
   updated_at: Date | string;
+}
+
+export interface CreateBookingPayload {
+  event_id?: number;
+  tickets_booked?: number;
+}
+
+export interface BookingEventSummary {
+  id: number;
+  title: string;
+  date: Date | string;
+  location: string;
+}
+
+export interface BookingWithEvent {
+  id: number;
+  event: BookingEventSummary;
+  tickets_booked: number;
+  total_price: string;
+  status: BookingStatus;
+  created_at: Date | string;
 }
