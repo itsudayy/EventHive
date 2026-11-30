@@ -14,18 +14,31 @@ import { AppError } from "../../utils/AppError";
 const signup = async (payload: SignupPayload): Promise<PublicUser> => {
   const { name, email, password, role } = payload ?? {};
 
+  if (typeof name !== "string" || !name.trim()) {
+    throw new AppError(400, "name is required");
+  }
+
+  if (typeof email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+    throw new AppError(400, "Valid email is required");
+  }
+
   if (typeof password !== "string" || !password) {
     throw new AppError(400, "password is required");
   }
 
-  const hashedPassword = await bcrypt.hash(password, 10);
   const userRole = role === undefined ? "attendee" : role;
+
+  if (userRole !== "attendee" && userRole !== "organizer") {
+    throw new AppError(400, "Role must be attendee or organizer");
+  }
+
+  const hashedPassword = await bcrypt.hash(password, 10);
 
   const result = await pool.query<PublicUser>(
     `INSERT INTO users (name, email, password, role)
      VALUES ($1, $2, $3, $4)
      RETURNING id, name, email, role, created_at, updated_at`,
-    [name ?? null, email ?? null, hashedPassword, userRole]
+    [name.trim(), email.trim(), hashedPassword, userRole]
   );
 
   return result.rows[0];

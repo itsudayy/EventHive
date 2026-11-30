@@ -12,8 +12,8 @@ export const auth = (...allowedRoles: Role[]) => {
       throw new AppError(401, "Unauthorized access");
     }
 
-    const token = authHeader.startsWith("Bearer ")
-      ? authHeader.slice(7).trim()
+    const token = /^Bearer\s+/i.test(authHeader)
+      ? authHeader.replace(/^Bearer\s+/i, "").trim()
       : authHeader.trim();
 
     if (!token) {
