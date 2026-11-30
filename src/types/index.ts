@@ -37,6 +37,29 @@ export interface Event {
   updated_at: Date | string;
 }
 
+export interface FieldError {
+  field: string;
+  message: string;
+}
+
+export interface PgError {
+  code?: string;
+  constraint?: string;
+  column?: string;
+}
+
+export interface SignupPayload {
+  name?: string;
+  email?: string;
+  password?: string;
+  role?: string;
+}
+
+export interface LoginPayload {
+  email?: string;
+  password?: string;
+}
+
 export type BookingStatus = "confirmed" | "cancelled";
 
 export interface Booking {

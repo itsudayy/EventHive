@@ -2,20 +2,14 @@ import bcrypt from "bcryptjs";
 import jwt, { type SignOptions } from "jsonwebtoken";
 import { pool } from "../../config/db";
 import { env } from "../../config/env";
-import type { JwtUserPayload, PublicUser, User } from "../../types";
+import type {
+  JwtUserPayload,
+  LoginPayload,
+  PublicUser,
+  SignupPayload,
+  User,
+} from "../../types";
 import { AppError } from "../../utils/AppError";
-
-interface SignupPayload {
-  name?: string;
-  email?: string;
-  password?: string;
-  role?: string;
-}
-
-interface LoginPayload {
-  email?: string;
-  password?: string;
-}
 
 const signup = async (payload: SignupPayload): Promise<PublicUser> => {
   const { name, email, password, role } = payload ?? {};

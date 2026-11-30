@@ -1,11 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
+import type { PgError } from "../types";
 import { AppError } from "../utils/AppError";
-
-interface PgError {
-  code?: string;
-  constraint?: string;
-  column?: string;
-}
 
 export const errorHandler = (
   err: unknown,

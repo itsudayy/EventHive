@@ -1,7 +1,4 @@
-export interface FieldError {
-  field: string;
-  message: string;
-}
+import type { FieldError } from "../types";
 
 export class AppError extends Error {
   public readonly statusCode: number;
