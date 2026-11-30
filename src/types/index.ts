@@ -60,6 +60,26 @@ export interface LoginPayload {
   password?: string;
 }
 
+export interface CreateEventPayload {
+  title?: string;
+  description?: string;
+  category?: string;
+  date?: string;
+  location?: string;
+  total_seats?: number;
+  price?: number;
+}
+
+export interface EventOrganizer {
+  id: number;
+  name: string;
+  email: string;
+}
+
+export interface EventWithOrganizer extends Event {
+  organizer: EventOrganizer;
+}
+
 export type BookingStatus = "confirmed" | "cancelled";
 
 export interface Booking {
