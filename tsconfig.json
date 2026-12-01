@@ -2,9 +2,8 @@
   "compilerOptions": {
     "rootDir": "./src",
     "outDir": "./dist",
-    "module": "esnext",
+    "module": "commonjs",
     "target": "es2022",
-    "moduleResolution": "bundler",
     "strict": true,
     "esModuleInterop": true,
     "isolatedModules": true,
