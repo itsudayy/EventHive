@@ -115,3 +115,11 @@ export interface BookingWithEvent {
   status: BookingStatus;
   created_at: Date | string;
 }
+
+declare global {
+  namespace Express {
+    interface Request {
+      user?: JwtUserPayload;
+    }
+  }
+}
