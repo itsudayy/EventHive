@@ -4,7 +4,7 @@ Backend REST API for **EventHive**, an event and ticket booking platform built w
 
 ## Links
 
-- **Live Deployment URL:** `<ADD_YOUR_VERCEL_URL_HERE>`
+- **Live Deployment URL:** https://event-hive-ivory.vercel.app
 - **Technical Interview Video:** `<ADD_YOUR_INTERVIEW_VIDEO_LINK_HERE>`
 
 ## Project Overview
