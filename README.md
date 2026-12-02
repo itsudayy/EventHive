@@ -5,7 +5,9 @@ Backend REST API for **EventHive**, an event and ticket booking platform built w
 ## Links
 
 - **Live Deployment URL:** https://event-hive-ivory.vercel.app
-- **Technical Interview Video:** `<ADD_YOUR_INTERVIEW_VIDEO_LINK_HERE>`
+- **Technical Interview Videos:**
+  - **JWT Authentication Flow:** https://www.youtube.com/watch?v=FBgJwQOBf2w
+  - **Centralized Error Handling:** https://www.youtube.com/watch?v=_kSn-NyYXT0
 
 ## Project Overview
 
